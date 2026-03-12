@@ -1,0 +1,36 @@
+spring:
+  application.name: springboot-test-virtualthreads
+
+  # Habilitar Virtual Threads en el servidor (Tomcat/Netty)
+  threads.virtual.enabled: true
+
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+    lazy-initialization: true
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+# Opcional: Configurar el rango de puertos para Virtual Threads (evitar conflictos)
+server:
+  tomcat.threads.virtual.port-range: 10000-65535
+
+  port: 8085
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://192.168.1.135:8761/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    prefer-ip-address: true
+
+#Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
